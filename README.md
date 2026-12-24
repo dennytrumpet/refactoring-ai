@@ -20,6 +20,8 @@ Inspired by Refactoring UI by Adam Wathan and Steve Schoger. This plugin is an u
 
 Start with `design-mode` on a new feature. Use `ui-review` for the visual pass, then complete the project's functional accessibility checks before calling a screen done.
 
+The suite covers how a screen looks at rest. [Emil Kowalski's skills](https://github.com/emilkowalski/skills) cover how it moves and behaves. When both are installed, the Flow section in `design-mode` orders them from decision to review.
+
 The user's requirements and the existing product design system take precedence over the suggested defaults. A different type scale, palette, or radius is not a defect by itself.
 
 Each skill names its principles and asks the agent to report which ones changed a material decision. The output connects a principle to a concrete choice. For example, "layout-spacing / Space explains grouping. I used the existing small gap inside each field and a larger gap between fields." Agents cite only skills they read and omit principles that did not affect the work.
@@ -90,7 +92,7 @@ python3 -m unittest discover -s tests -v
 
 The structural validator checks frontmatter, folder names, descriptions, and local Markdown link targets. The contrast checker calculates the explicit reference text pairs in `color`. It supports opaque hex, white, black, literal OKLCH, and simple token aliases. It rejects unsupported syntax and out-of-sRGB values instead of guessing browser behavior.
 
-Open [the CSS reference page](tests/css-reference.html) in a browser to verify the fluid scale's container sizing and local overrides. It displays each result and an overall pass or fail.
+Open [the CSS reference page](tests/css-reference.html) in a browser to verify the fluid scale's container sizing, local overrides, and response to the root font size. It displays each result and an overall pass or fail.
 
 These checks validate declared artifacts. They do not establish that an agent produces better UI. Use [the paired evaluation procedure](evals/README.md) to compare real outputs with and without the suite.
 

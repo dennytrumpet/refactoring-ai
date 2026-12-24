@@ -165,7 +165,7 @@ Relative color syntax and `sin()` work in current Chrome, Safari, and Firefox. F
 
 ## Output
 
-In your final response, name the principles from this skill that changed a material choice and state the choice each changed. Use `skill / Principle name` with a short explanation. Cite only skills you read, and omit principles that did not affect the work.
+In your final response, name the principles from this skill that changed a material choice and state the choice each changed. Use `skill / Principle name` with a short explanation. Cite only skills you read, and omit principles that did not affect the work. Leave the list out when another loaded skill limits what the reply may contain.
 
 ## Example
 
