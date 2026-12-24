@@ -20,6 +20,8 @@ Inspired by Refactoring UI by Adam Wathan and Steve Schoger. This plugin is an u
 
 Start with `design-mode` on a new feature. Use `ui-review` for the visual pass, then complete the project's functional accessibility checks before calling a screen done.
 
+The suite covers how a screen looks at rest. [Emil Kowalski's skills](https://github.com/emilkowalski/skills) cover how it moves and behaves. When both are installed, the Flow section in `design-mode` orders them from decision to review.
+
 The user's requirements and the existing product design system take precedence over the suggested defaults. A different type scale, palette, or radius is not a defect by itself.
 
 Each skill names its principles and asks the agent to report which ones changed a material decision. The output connects a principle to a concrete choice. For example, "layout-spacing / Space explains grouping. I used the existing small gap inside each field and a larger gap between fields." Agents cite only skills they read and omit principles that did not affect the work.
