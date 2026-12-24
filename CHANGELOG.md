@@ -14,6 +14,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Guidance for changing elevation without repainting, frosted glass, and dark themes in `depth`.
 - A safeguard for each destructive action in `hierarchy`, chosen by reversibility and frequency.
 - Priorities for motion findings and routing to runtime check skills in `ui-review`.
+- Fluid type starting points by page, from the type-scale themes, and a warning against text sized only in viewport units.
+- Browser checks that the fluid scale grows with the root font size.
 
 ### Changed
 
@@ -26,6 +28,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The edge-light rule in `depth` now agrees with its translucent `--edge-light` token.
+- The fluid type floor, ceiling, and starting size are in rem, so the user's default font size scales them.
 
 ## [1.2.0] - 2026-11-02
 

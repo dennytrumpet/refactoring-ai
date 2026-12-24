@@ -71,6 +71,8 @@ Match the face's class, not a similar name. A neutral product UI uses System UI.
 
 Use fluid type where size should grow with the layout. That means marketing pages, articles, and headings. Do not use it for dense app UI or data tables. Those keep the fixed scale.
 
+Never size text with viewport or container units alone, such as `font-size: 5vw`. Browser zoom does not grow that text, which fails [WCAG resize text](https://www.w3.org/WAI/WCAG22/Understanding/resize-text). Keep a rem part in the fluid size and rem limits at both ends, as the reference file does.
+
 The steps live in [references/fluid-type.css](references/fluid-type.css). Load that file, then set the parent and the family.
 
 ```css
@@ -83,11 +85,22 @@ The steps live in [references/fluid-type.css](references/fluid-type.css). Load t
 }
 ```
 
-- The named ratios are how much contrast you want between steps. Minor second is nearly flat. Golden ratio is loud. Set `--text-ratio` on `:root` or `.prose` to the ratio this page needs. The dependent steps are declared in both scopes so a local ratio override also recalculates the scale. The file starts at minor third.
+- The named ratios are how much contrast you want between steps. Minor second is nearly flat. Golden ratio is loud. Set `--text-ratio` on `:root` or `.prose` to the ratio this page needs. The dependent steps are declared in both scopes so a local ratio override also recalculates the scale. The file starts at minor third. Pick a starting point from the table below.
 - `--text-base` moves from `--text-min` to `--text-max` as the width moves from `--screen-min` to `--screen-max`.
 - Each larger step multiplies the previous step by `--text-ratio`. `sm` and `xs` divide by it.
 - `100cqw` is the container's inline size, so the parent needs `container-type: inline-size`. To follow the viewport instead, replace `100cqw` with `100vw`.
-- `clamp` keeps a px floor and a px ceiling, so zoom still has a real size to scale. Check the page at 200% zoom.
+- `--text-min`, `--screen-min`, and `--screen-max` are unitless px, the numbers a type-scale tool asks for. The file divides the text sizes by 16 to get rem. The floor, the ceiling, and the starting size then grow with the user's default font size as well as with zoom. Check the page at 200% zoom and with a 20px default font size.
+
+Starting points from the themes in [type-scale](https://github.com/dennytrumpet/type-scale). Headings take their line-height from the size table in Defaults.
+
+| Page | Ratio | `--text-min` | Screen range | Body line-height |
+| --- | --- | --- | --- | --- |
+| Technical documentation | Major second, 1.125 | 15 | 768–1920 | 1.5 |
+| Professional product copy | Minor third, 1.2 | 16 | 640–1440 | 1.6 |
+| Friendly consumer onboarding | Major third, 1.25 | 17 | 480–1280 | 1.65 |
+| Long-form reading | Perfect fourth, 1.333 | 18 | 480–1200 | 1.7 |
+| Luxury editorial | Augmented fourth, 1.414 | 16 | 768–1600 | 1.6 |
+| Bold marketing | Golden ratio, 1.618 | 15 | 640–1920 | 1.5 |
 
 ## Checklist
 
@@ -105,7 +118,7 @@ The steps live in [references/fluid-type.css](references/fluid-type.css). Load t
 - [ ] Custom fonts have suitable fallbacks, a generic family, and the language coverage the product needs.
 - [ ] Dense app UI and tables keep stable, readable sizes. Marketing pages, articles, and headings may use fluid sizing.
 - [ ] Fluid type sets `container-type: inline-size` on the parent, or replaces `100cqw` with `100vw` on purpose.
-- [ ] Fluid text uses the `clamp` floor. Check the page at 200% zoom.
+- [ ] Fluid text keeps rem limits and a rem part in its fluid size, never viewport or container units alone. Check the page at 200% zoom and with a 20px default font size.
 
 ## Output
 

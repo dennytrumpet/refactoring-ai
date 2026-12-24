@@ -92,7 +92,7 @@ python3 -m unittest discover -s tests -v
 
 The structural validator checks frontmatter, folder names, descriptions, and local Markdown link targets. The contrast checker calculates the explicit reference text pairs in `color`. It supports opaque hex, white, black, literal OKLCH, and simple token aliases. It rejects unsupported syntax and out-of-sRGB values instead of guessing browser behavior.
 
-Open [the CSS reference page](tests/css-reference.html) in a browser to verify the fluid scale's container sizing and local overrides. It displays each result and an overall pass or fail.
+Open [the CSS reference page](tests/css-reference.html) in a browser to verify the fluid scale's container sizing, local overrides, and response to the root font size. It displays each result and an overall pass or fail.
 
 These checks validate declared artifacts. They do not establish that an agent produces better UI. Use [the paired evaluation procedure](evals/README.md) to compare real outputs with and without the suite.
 
