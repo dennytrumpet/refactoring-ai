@@ -14,6 +14,12 @@ Follow the user's requirements and the project's existing design system first. U
 ## Principles
 
 - **Keep type sizes consistent.** Most interfaces collect too many font sizes. A linear ramp from 10px to 24px creates inconsistency and slow decisions. App UI and data tables use the project's type scale. The fixed scale below is a starting point when none exists. A modular scale is too coarse there, and em sizes leave the scale when nested. Marketing pages, articles, and their headings use the fluid scale instead. See Fluid typography.
+- **Choose units by what drives the size.** Each unit ties a size to a different source. Use the project's units, and change one when it ties a size to the wrong source, such as px type that ignores the user's default font size or viewport type inside a reusable component.
+  - rem follows the user's default font size. Use it for type and spacing scales.
+  - px stays fixed. Use it for hairlines, borders, and shadow offsets.
+  - em follows the local font size. Use it for letter-spacing and for an icon beside text. Do not use it for font size, because nested em sizes compound.
+  - `cqi` follows the inline size of the nearest container. Use it for fluid type in components that the design system lays out with container queries, so the same card sizes itself in a sidebar and in the main column.
+  - vw follows the window. Use it for page-level fluid type, such as a hero that tracks the screen.
 - **Choose type for its job.** For product UI, a neutral sans is the safe default. A system stack is enough when personality comes from elsewhere. If you pick a custom family, prefer one with many weights and a tall x-height made for small sizes. Condensed display faces belong in short headlines, not in body or labels. Popular, well-hinted families beat novelty. A serif can carry a formal personality. See [design-mode](../design-mode/SKILL.md).
 - **Constrain reading measure.** Paragraphs should be about 45–75 characters per line. Wider than that is a last resort. A width of 20–35em, or about 65ch, lands in range. If the section also holds images, keep the paragraph at that measure anyway. Do not stretch the words to match the figure.
 - **Align mixed sizes by baseline.** When two sizes share a row, align their baselines, not their vertical centers. Center alignment of mixed sizes looks fine until the sizes sit close together, then the baselines fight.
@@ -24,7 +30,7 @@ Follow the user's requirements and the project's existing design system first. U
 
 ## Defaults
 
-Suggested type scale when the project has none. Write each step in rem (`px / 16`) so the user's font-size setting scales it. Do not use em for font size, because nested em sizes compound.
+Suggested type scale when the project has none. Write each step in rem (`px / 16`).
 
 `12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72`
 
@@ -88,7 +94,7 @@ The steps live in [references/fluid-type.css](references/fluid-type.css). Load t
 - The named ratios are how much contrast you want between steps. Minor second is nearly flat. Golden ratio is loud. Set `--text-ratio` on `:root` or `.prose` to the ratio this page needs. The dependent steps are declared in both scopes so a local ratio override also recalculates the scale. The file starts at minor third. Pick a starting point from the table below.
 - `--text-base` moves from `--text-min` to `--text-max` as the width moves from `--screen-min` to `--screen-max`.
 - Each larger step multiplies the previous step by `--text-ratio`. `sm` and `xs` divide by it.
-- `100cqw` is the container's inline size, so the parent needs `container-type: inline-size`. To follow the viewport instead, replace `100cqw` with `100vw`.
+- The file uses `100cqi`, the inline size of the nearest container, so the parent needs `container-type: inline-size`. Keep it when the design system sizes components by their container. Then `--screen-min` and `--screen-max` are container widths. For page-level type, replace `100cqi` with `100vw`.
 - `--text-min`, `--screen-min`, and `--screen-max` are unitless px, the numbers a type-scale tool asks for. The file divides the text sizes by 16 to get rem. The floor, the ceiling, and the starting size then grow with the user's default font size as well as with zoom. Check the page at 200% zoom and with a 20px default font size.
 
 Starting points from the themes in [type-scale](https://github.com/dennytrumpet/type-scale). Headings take their line-height from the size table in Defaults.
@@ -117,7 +123,8 @@ Starting points from the themes in [type-scale](https://github.com/dennytrumpet/
 - [ ] Font sizes are in rem, not em. Inputs are at least 16px on touch screens.
 - [ ] Custom fonts have suitable fallbacks, a generic family, and the language coverage the product needs.
 - [ ] Dense app UI and tables keep stable, readable sizes. Marketing pages, articles, and headings may use fluid sizing.
-- [ ] Fluid type sets `container-type: inline-size` on the parent, or replaces `100cqw` with `100vw` on purpose.
+- [ ] Fluid type uses `100cqi` with `container-type: inline-size` on the parent for components, or `100vw` for page-level type.
+- [ ] Each unit ties its size to the right source: rem for scales, px for hairlines, em for local tracking, `cqi` or vw for fluid sizes.
 - [ ] Fluid text keeps rem limits and a rem part in its fluid size, never viewport or container units alone. Check the page at 200% zoom and with a 20px default font size.
 
 ## Output

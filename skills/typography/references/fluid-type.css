@@ -17,7 +17,7 @@
   --text-max: calc(var(--text-min) * var(--text-ratio));
   --text-diff: calc(var(--text-max) - var(--text-min));
   --screen-diff: calc(var(--screen-max) - var(--screen-min));
-  --fluid-size: calc(var(--text-min) / 16 * 1rem + (100cqw - var(--screen-min) * 1px) * var(--text-diff) / var(--screen-diff));
+  --fluid-size: calc(var(--text-min) / 16 * 1rem + (100cqi - var(--screen-min) * 1px) * var(--text-diff) / var(--screen-diff));
   --text-base: clamp(var(--text-min) / 16 * 1rem, var(--fluid-size), var(--text-max) / 16 * 1rem);
   --text-lg: calc(var(--text-base) * var(--text-ratio));
   --text-xl: calc(var(--text-lg) * var(--text-ratio));

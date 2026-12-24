@@ -22,7 +22,7 @@ Follow the user's requirements and the project's existing design system first. U
 
 ## Defaults
 
-Suggested spacing and sizing scale, in px, when the project has none. Write each step in rem (`px / 16`) so spacing grows with the user's font-size setting. Content widths, percentages, hairlines, and optical corrections can require other values:
+Suggested spacing and sizing scale, in px, when the project has none. Write each step in rem (`px / 16`) so spacing grows with the user's font-size setting. [Typography](../typography/SKILL.md) covers when another unit fits better. Content widths, percentages, hairlines, and optical corrections can require other values:
 
 `4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 640, 768`
 
