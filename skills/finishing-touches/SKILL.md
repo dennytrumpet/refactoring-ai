@@ -1,6 +1,6 @@
 ---
 name: finishing-touches
-description: Use when a layout already works and needs polish, or when empty states, borders, bullets, form controls, or section backgrounds still look like browser defaults. Use before calling a screen finished.
+description: Use when a layout already works and needs polish at rest, or when empty states, borders, bullets, form controls, or section backgrounds still look like browser defaults. Use before calling a screen finished. For press, hover, and transition states, use emil-design-eng.
 ---
 
 # Finishing touches
