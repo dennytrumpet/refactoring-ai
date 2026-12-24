@@ -22,7 +22,7 @@ Follow the user's requirements and the project's existing design system first. U
 
 ## Defaults
 
-Suggested spacing and sizing scale, in px, when the project has none. Content widths, percentages, hairlines, and optical corrections can require other values:
+Suggested spacing and sizing scale, in px, when the project has none. Write each step in rem (`px / 16`) so spacing grows with the user's font-size setting. Content widths, percentages, hairlines, and optical corrections can require other values:
 
 `4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512, 640, 768`
 
@@ -69,9 +69,9 @@ Before: one cramped column, ambiguous gaps, and a form stretched to the page.
 After: scale steps, a cap on the form, and a larger gap between groups than inside them.
 
 ```css
-.page { padding: 32px; }
-form { max-width: 384px; display: grid; gap: 24px; }
-.field { display: grid; gap: 8px; }
+.page { padding: 2rem; }
+form { max-width: 24rem; display: grid; gap: 1.5rem; }
+.field { display: grid; gap: 0.5rem; }
 .field input { width: 100%; }
 ```
 

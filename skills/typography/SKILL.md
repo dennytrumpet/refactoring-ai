@@ -20,11 +20,11 @@ Follow the user's requirements and the project's existing design system first. U
 - **Match leading to the text.** Line-height is not a single 1.5 everywhere. It exists so the eye can find the next line. Narrow columns can sit near 1.5. Very wide columns may need closer to 2. Larger type needs less relative leading. Small text needs more. Headlines can sit at 1–1.15.
 - **Make links recognizable.** Color every link only when the link is inside running text and must be distinguishable. In a nav, list, or menu where almost everything is a link, brand-colored underlines are noise. Use weight or a darker ink, or show the underline only on hover for minor links.
 - **Align for the reading task.** Align for reading. For left-to-right languages, left-align almost everything. Center is for headlines and blocks of two or three lines. If one centered block runs long, shorten the copy. Right-align numbers so digits and decimals line up. Justified text needs hyphenation, and it is optional even then. Left alignment is a fine default.
-- **Respect the typeface.** Leave the type designer's tracking alone except in two cases. Wide-tracking families used as headlines can be tightened slightly. All-caps text, where every letter is the same height, needs a little extra tracking to stay legible. Do not take a headline face, add tracking, and use it at 12px.
+- **Respect the typeface.** Leave the type designer's tracking alone. System fonts and fonts with optical sizes already change tracking with size, so extra letter-spacing on small text counts that change twice. Change tracking in three cases only. Wide-tracking families used as headlines can be tightened slightly. All-caps text, where every letter is the same height, needs a little extra tracking to stay legible. Text on frosted glass can take a small positive bump and one step more weight, because the blurred background lowers its contrast. Do not take a headline face, add tracking, and use it at 12px.
 
 ## Defaults
 
-Suggested type scale, in px or the matching rem (`px / 16`), when the project has none:
+Suggested type scale when the project has none. Write each step in rem (`px / 16`) so the user's font-size setting scales it. Do not use em for font size, because nested em sizes compound.
 
 `12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72`
 
@@ -39,6 +39,7 @@ Suggested type scale, in px or the matching rem (`px / 16`), when the project ha
 - Body size: 16. Secondary UI: 14. Captions: 12.
 - Weights: 400 or 500, plus 600 or 700. See [hierarchy](../hierarchy/SKILL.md).
 - Measure: `max-width: 65ch`.
+- Form inputs: at least 16px on touch screens. iOS Safari zooms the page into any input below 16px and does not zoom back out. Use `@media (pointer: coarse)` to raise smaller desktop input text.
 - Numbers in tables: `text-align: right` and `font-variant-numeric: tabular-nums`.
 - Choose families that supply the weights and language coverage the product needs. A system stack is a suitable default.
 
@@ -68,7 +69,7 @@ Match the face's class, not a similar name. A neutral product UI uses System UI.
 
 ## Fluid typography
 
-Use fluid type where size should grow with the layout. That means marketing pages, articles, and headings. Do not use it for dense app UI or data tables. Those keep the fixed px scale.
+Use fluid type where size should grow with the layout. That means marketing pages, articles, and headings. Do not use it for dense app UI or data tables. Those keep the fixed scale.
 
 The steps live in [references/fluid-type.css](references/fluid-type.css). Load that file, then set the parent and the family.
 
@@ -100,6 +101,7 @@ The steps live in [references/fluid-type.css](references/fluid-type.css). Load t
 - [ ] Uppercase labels have extra tracking. Body copy does not.
 - [ ] Small text remains readable. Use regular or heavier weights when thin strokes lose clarity.
 - [ ] The face is readable at 14–16px, or it is only used for short large titles.
+- [ ] Font sizes are in rem, not em. Inputs are at least 16px on touch screens.
 - [ ] Custom fonts have suitable fallbacks, a generic family, and the language coverage the product needs.
 - [ ] Dense app UI and tables keep stable, readable sizes. Marketing pages, articles, and headings may use fluid sizing.
 - [ ] Fluid type sets `container-type: inline-size` on the parent, or replaces `100cqw` with `100vw` on purpose.
@@ -126,17 +128,17 @@ After: scale steps, a reading measure, baseline alignment, tighter display leadi
   font-family: system-ui, sans-serif;
 }
 .card h2 {
-  font-size: 30px;
+  font-size: 1.875rem;
   line-height: 1.15;
   letter-spacing: -0.01em;
   font-weight: 600;
 }
 .card p {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.5;
   max-width: 65ch;
   text-align: left;
 }
-.title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
-.price { font-size: 14px; font-variant-numeric: tabular-nums; color: var(--color-gray-600); }
+.title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.price { font-size: 0.875rem; font-variant-numeric: tabular-nums; color: var(--color-gray-600); }
 ```
