@@ -21,7 +21,8 @@ Follow the user's requirements and the project's existing design system first. U
 - **Label what needs explanation.** For displayed data, add a separate label only when the value cannot speak for itself. This is not a rule about form fields. Skip the label when the format or the surrounding words already identify the value. Otherwise fold the label into the phrase. When you truly need a separate label, treat it as support: smaller, lighter, or both. Emphasize the label instead only when the user is scanning for the label, as on a spec sheet, and still keep the value readable.
 - **Separate semantics from appearance.** Heading level and visual size are different jobs. Use `h1`–`h3` for the outline, then size the text for its role on this screen. Section titles are often labels. The content under them is the focus. Hide a heading visually only when the content is self-explanatory and the name still exists for assistive tech.
 - **Balance visual weight.** Bold type and solid icons carry more ink, so they feel louder. Balance a heavy icon by softening its color. Balance a faint thin border by making it slightly thicker before you darken it.
-- **Rank actions by the task.** Semantics do not set the rank. Most views have one primary action, a few secondary ones, and some rare tertiary ones. Primary actions are solid and high contrast. Secondary actions are outline or a quiet fill. Tertiary actions look like links. Destructive does not mean giant and red unless that destruction is the primary action. Keep it quiet on the parent screen, then make it the obvious action on the confirm step.
+- **Rank actions by the task.** Semantics do not set the rank. Most views have one primary action, a few secondary ones, and some rare tertiary ones. Primary actions are solid and high contrast. Secondary actions are outline or a quiet fill. Tertiary actions look like links. Destructive does not mean giant and red unless that destruction is the primary action. Keep it quiet where it starts, then make it obvious at its safeguard.
+- **Match the safeguard to the damage.** Choose by whether the action can be undone and how often people take it. A reversible action runs at once and offers Undo in a toast. A rare irreversible action gets a confirm step. A frequent irreversible action uses press and hold, with a fill that shows progress, so a slip does nothing and nobody clicks through a dialog from habit. Give hold a keyboard equivalent, such as holding Enter or Space. Before you reach for hold, try to make the action reversible by delaying its effect, as Undo Send does for email.
 
 ## Defaults
 
@@ -40,6 +41,7 @@ Follow the user's requirements and the project's existing design system first. U
 - [ ] Heading size matches importance on this screen, not the tag's default size.
 - [ ] Icons next to text are not heavier than the words they support, unless the icon is the signal.
 - [ ] The next action is clear within each task region. Destructive styling matches the decision and the project's established interaction pattern.
+- [ ] Each destructive action has the safeguard its reversibility and frequency call for: Undo, a confirm step, or press and hold.
 
 ## Output
 
@@ -62,7 +64,7 @@ Before: equal lines, and three solid buttons.
 </div>
 ```
 
-After: the person is primary, the rest is support, and only one action is solid. Removal waits for a confirm step.
+After: the person is primary, the rest is support, and only one action is solid. Remove stays a quiet link, and its safeguard follows Match the safeguard to the damage.
 
 ```html
 <div class="font-sans">
