@@ -60,7 +60,7 @@ When Emil Kowalski's skills are installed, run these checks with them. Use `brea
 
 Report the target and evidence. Then give the findings as one table in priority order, with the columns P, Topic, Before, After, and Why. Before is the observation. After is the smallest fix that fits the product. Why is the user consequence. Motion findings go in the same table. Separate optional suggestions and checks that lack evidence.
 
-Finish with the principles from the skills you read that changed a material recommendation. Use `skill / Principle name` and state the choice it changed. Omit principles that did not affect the review.
+Finish with the principles from the skills you read that changed a material recommendation. Use `skill / Principle name` and state the choice it changed. Omit principles that did not affect the review. Leave the list out when another loaded skill limits what the reply may contain.
 
 ## Example
 
