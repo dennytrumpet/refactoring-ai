@@ -19,6 +19,8 @@ Follow the user's requirements and the project's existing design system first. U
 - **Choose ink for its background.** Supporting text needs less emphasis while remaining readable. A solid color related to the surface hue is a useful starting point on a saturated fill. Neutral or translucent ink can also work when it fits the product and meets contrast against the actual background. Check photos and patterns across the area behind the letters.
 - **Quiet competing elements.** If the important item still will not pop, quiet its neighbors. An active nav item needs the inactive ones to be softer, not a louder fill. A sidebar that competes with the main pane should sit on the page background instead of gaining its own strong color.
 - **Label what needs explanation.** For displayed data, add a separate label only when the value cannot speak for itself. This is not a rule about form fields. Skip the label when the format or the surrounding words already identify the value. Otherwise fold the label into the phrase. When you truly need a separate label, treat it as support: smaller, lighter, or both. Emphasize the label instead only when the user is scanning for the label, as on a spec sheet, and still keep the value readable.
+- **Badge the exception.** A badge, chip, or colored dot says "notice this". Use one only for a state the user must notice, such as failed, overdue, or needs review. Do not badge the default case ("Active" on every active row) or plain metadata like a plan name or a role. When every row has a badge, none of them stands out.
+- **Save hue for meaning.** Build rank with size, weight, and gray ink first. Reserve saturated color for actions, status, and selection, so color always tells the user something. A colored heading or a tinted card that means nothing teaches people to ignore color.
 - **Separate semantics from appearance.** Heading level and visual size are different jobs. Use `h1`–`h3` for the outline, then size the text for its role on this screen. Section titles are often labels. The content under them is the focus. Hide a heading visually only when the content is self-explanatory and the name still exists for assistive tech.
 - **Balance visual weight.** Bold type and solid icons carry more ink, so they feel louder. Balance a heavy icon by softening its color. Balance a faint thin border by making it slightly thicker before you darken it.
 - **Rank actions by the task.** Semantics do not set the rank. Most views have one primary action, a few secondary ones, and some rare tertiary ones. Primary actions are solid and high contrast. Secondary actions are outline or a quiet fill. Tertiary actions look like links. Destructive does not mean giant and red unless that destruction is the primary action. Keep it quiet where it starts, then make it obvious at its safeguard.
@@ -37,6 +39,8 @@ Follow the user's requirements and the project's existing design system first. U
 - [ ] In grayscale, or with color filters off, that primary element is still obvious.
 - [ ] Supporting text is secondary because of color or weight, not because it is tiny.
 - [ ] Supporting ink on a saturated background is readable and fits the product. Text over a photo or pattern meets contrast across the area behind it, including any transparency.
+- [ ] Badges and colored dots mark exceptions only. Default states and plain metadata have none.
+- [ ] Saturated color marks an action, a status, or a selection. Nothing is colored only for decoration.
 - [ ] Data is not a wall of "Label: value" unless the user is hunting those labels.
 - [ ] Heading size matches importance on this screen, not the tag's default size.
 - [ ] Icons next to text are not heavier than the words they support, unless the icon is the signal.
@@ -69,7 +73,7 @@ After: the person is primary, the rest is support, and only one action is solid.
 ```html
 <div class="font-sans">
   <p class="text-base font-semibold text-slate-900">Ada Cole</p>
-  <p class="text-sm text-slate-500">Producer · Studio B</p>
+  <p class="text-sm text-slate-500">Producer in Studio B</p>
   <div class="mt-4 flex items-center gap-3">
     <button class="rounded-md bg-slate-900 px-3 py-1.5 text-sm font-semibold text-white">Edit</button>
     <button class="rounded-md border border-slate-300 px-3 py-1.5 text-sm text-slate-800">Copy link</button>

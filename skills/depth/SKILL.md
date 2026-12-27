@@ -17,6 +17,7 @@ Follow the user's requirements and the project's existing design system first. U
 - **Use restrained depth cues.** Keep it short of photoreal. A couple of pixels of shadow and a subtle edge are enough. Real outlet and window-frame shadows are sharp and close, not a huge blur on a button.
 - **Tie elevation to layering.** Shadow distance is elevation, not decoration. A tight, small shadow sits just off the page. A broader, softer shadow feels closer to the viewer and pulls focus. Use the small step for buttons, a middle step for menus and popovers, and the largest for modal dialogs. Define about five shadows and reuse them. On press or drag, move the element up or down that scale: a dragged row jumps forward, a pressed button drops to a smaller shadow or none.
 - **Change elevation without repainting.** An animated `box-shadow` repaints the element on every frame. For hover, put the higher shadow on a pseudo-element and fade its opacity in over 150ms or less. On press, swap the shadow with no transition and add `transform: scale(0.97)`. Apply hover styles only inside `@media (hover: hover) and (pointer: fine)`, so a tap does not leave a card raised. Do not scale cards on hover.
+- **Keep one modal layer.** Never open a modal from inside a modal. The second layer hides the first one's context and makes escape ambiguous. Replace the step in place, move the task to a page or a drawer, or confirm inline.
 - **Separate contact and cast shadows.** A convincing shadow is often two shadows. The larger, softer, more offset one is the cast shadow from a direct light. The tighter, darker one is the contact shadow where ambient light cannot reach. As elevation increases, the contact shadow fades. At the highest step it can disappear.
 - **Express depth without blur.** Flat UIs can still have depth. Lighter than the background reads as raised. Darker reads as inset. A solid shadow with offset and zero blur lifts a card without a soft glow.
 - **Use overlap to show layers.** Overlap makes layers obvious. Let a card cross a section boundary, or let a control hang past its parent. When images overlap, give each a gap in the page color, like a thick border or padding that matches the background, so the photos do not collide.
@@ -96,6 +97,7 @@ Hover elevation without a repaint:
 - [ ] Overlapping images have a page-colored gap between them.
 - [ ] Frosted glass appears only on chrome over scrolling content, with an opaque fallback for reduced transparency.
 - [ ] In a dark theme, raised surfaces are a lighter step than the surface below them.
+- [ ] No modal opens another modal.
 
 ## Output
 

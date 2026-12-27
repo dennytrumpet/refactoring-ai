@@ -1,6 +1,6 @@
 ---
 name: ui-review
-description: Review visual hierarchy, layout, type, color, depth, images, and polish using observed evidence. Report prioritized visual findings and identify functional accessibility checks that remain separate.
+description: Review visual hierarchy, copy, layout, type, color, depth, images, and polish using observed evidence. Report prioritized visual findings and identify functional accessibility checks that remain separate.
 ---
 
 # UI review
@@ -19,13 +19,14 @@ description: Review visual hierarchy, layout, type, color, depth, images, and po
 1. Identify the component or route, the requested scope, and the project's tokens and patterns. Read the code. Inspect the rendered interface when available and record the viewport.
 2. Open the relevant topic skills and apply their checklists. For a whole-screen review, consider each topic. Skip topics the change does not affect, and explain any missing evidence.
    - [hierarchy](../hierarchy/SKILL.md)
+   - [ui-copy](../ui-copy/SKILL.md)
    - [layout-spacing](../layout-spacing/SKILL.md)
    - [typography](../typography/SKILL.md)
    - [color](../color/SKILL.md)
    - [depth](../depth/SKILL.md)
    - [images](../images/SKILL.md)
    - [finishing-touches](../finishing-touches/SKILL.md)
-   - [design-mode](../design-mode/SKILL.md), for a new feature or restyle
+   - [design-mode](../design-mode/SKILL.md), for a new feature or restyle, and for its list of generated-looking decoration on any screen
 3. For each finding, state the observation, its user consequence, and the smallest fix that fits the product. Distinguish a demonstrated failure from a suggestion.
 4. Calculate contrast before reporting a ratio. Inspect images before judging their quality. If the viewport, container, image, or runtime state is unknown, report that limit instead of inventing a failure.
 5. Report findings in priority order. Keep the strongest actionable findings, usually no more than eight. If nothing fails, say so and list what you checked.
@@ -48,7 +49,8 @@ Before calling the interface ready, use the project's functional accessibility c
 
 - Keyboard access, logical focus order, visible focus, and focus return after dialogs close.
 - Accessible names, input labels, image alternatives, and appropriate announcements for status changes.
-- Loading, validation errors, failure recovery, and empty states, including active filters with no matches.
+- Loading, validation errors, failure recovery, and empty states, including active filters with no matches. Content does not shift as data arrives.
+- Tabs and filters persist in the URL, so a view can be shared and survives a refresh.
 - Narrow viewports, 200% zoom, long translated labels, right-to-left content when supported, and missing or unusually long data.
 - Supported themes and forced colors where the product requires them.
 

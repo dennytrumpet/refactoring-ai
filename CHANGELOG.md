@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `ui-copy` skill for literal headings, one label per input, action-named buttons, real numbers, and formatting without eyebrows, all caps, or separator characters.
+- Restraint principles in `design-mode`: earn every element, leave out generated-looking decoration, and compare structurally different options before a large redesign.
+- Badge and color-meaning principles in `hierarchy`, control placement and layout-stability principles in `layout-spacing`, a single modal layer in `depth`, icon and logo guidance in `images`, and a monospace rule in `typography`.
 - A Flow section in `design-mode` that orders this suite with Emil Kowalski's skills when they are installed.
 - Motion tokens and a Motion column in `design-mode`. The structure phase now sets the motion budget.
 - Guidance for changing elevation without repainting, frosted glass, and dark themes in `depth`.
@@ -20,6 +23,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Accents in `finishing-touches` mark state instead of decorating. Cards, alerts, and callouts no longer get a colored side border, and product UI drops gradients and glows.
+- Empty states appear only when the user can fill them or the feature is worth promoting, and they say what the user gets.
+- Examples no longer join facts with separator characters or use a decorative side border.
 - `ui-review` reports findings in one table with P, Topic, Before, After, and Why.
 - Type and spacing scales are written in rem. Inputs are at least 16px on touch screens.
 - Small text keeps the typeface's tracking. Frosted glass is a third tracking exception.

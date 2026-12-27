@@ -10,6 +10,7 @@ Inspired by Refactoring UI by Adam Wathan and Steve Schoger. This plugin is an u
 | --- | --- |
 | `design-mode` | Starting or scoping a UI change. Loads the topic skills as the decisions come up. |
 | `hierarchy` | Ranking what stands out: emphasis, labels, headings, and actions. |
+| `ui-copy` | Headings, labels, buttons, help text, and the numbers a screen shows. |
 | `layout-spacing` | Widths, columns, padding, and gaps. |
 | `typography` | Fonts, sizes, measure, line height, alignment, and links. |
 | `color` | OKLCH palettes, the 11-step shade scale, contrast, and status that is not color-only. |

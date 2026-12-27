@@ -26,7 +26,8 @@ Follow the user's requirements and the project's existing design system first. U
 - **Match leading to the text.** Line-height is not a single 1.5 everywhere. It exists so the eye can find the next line. Narrow columns can sit near 1.5. Very wide columns may need closer to 2. Larger type needs less relative leading. Small text needs more. Headlines can sit at 1–1.15.
 - **Make links recognizable.** Color every link only when the link is inside running text and must be distinguishable. In a nav, list, or menu where almost everything is a link, brand-colored underlines are noise. Use weight or a darker ink, or show the underline only on hover for minor links.
 - **Align for the reading task.** Align for reading. For left-to-right languages, left-align almost everything. Center is for headlines and blocks of two or three lines. If one centered block runs long, shorten the copy. Right-align numbers so digits and decimals line up. Justified text needs hyphenation, and it is optional even then. Left alignment is a fine default.
-- **Respect the typeface.** Leave the type designer's tracking alone. System fonts and fonts with optical sizes already change tracking with size, so extra letter-spacing on small text counts that change twice. Change tracking in three cases only. Wide-tracking families used as headlines can be tightened slightly. All-caps text, where every letter is the same height, needs a little extra tracking to stay legible. Text on frosted glass can take a small positive bump and one step more weight, because the blurred background lowers its contrast. Do not take a headline face, add tracking, and use it at 12px.
+- **Use monospace for machine text.** Monospace marks literal machine text: code, commands, file paths, and IDs a user might copy. Dropdown and menu options, labels, and numbers in tables use the body font. A monospace label meant to look technical is decoration.
+- **Respect the typeface.** Leave the type designer's tracking alone. System fonts and fonts with optical sizes already change tracking with size, so extra letter-spacing on small text counts that change twice. Change tracking in three cases only. Wide-tracking families used as headlines can be tightened slightly. All-caps text, where every letter is the same height, needs a little extra tracking to stay legible. Text on frosted glass can take a small positive bump and one step more weight, because the blurred background lowers its contrast. Do not take a headline face, add tracking, and use it at 12px. Avoid all-caps labels by default. See [ui-copy](../ui-copy/SKILL.md).
 
 ## Defaults
 
@@ -117,7 +118,8 @@ Starting points from the themes in [type-scale](https://github.com/dennytrumpet/
 - [ ] Links in chrome are not all brand-colored. In-prose links still look clickable.
 - [ ] Centered text is three lines or fewer. Long copy is left-aligned.
 - [ ] Numeric columns are right-aligned with tabular figures.
-- [ ] Uppercase labels have extra tracking. Body copy does not.
+- [ ] Uppercase is rare. Where the project uses it, it has extra tracking. Body copy does not.
+- [ ] Monospace appears only on code, commands, paths, and IDs. Menus and options use the body font.
 - [ ] Small text remains readable. Use regular or heavier weights when thin strokes lose clarity.
 - [ ] The face is readable at 14–16px, or it is only used for short large titles.
 - [ ] Font sizes are in rem, not em. Inputs are at least 16px on touch screens.
