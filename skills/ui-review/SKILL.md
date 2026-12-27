@@ -40,6 +40,8 @@ description: Review visual hierarchy, layout, type, color, depth, images, and po
 
 State why a finding has its priority. Do not assign priority from a token mismatch alone.
 
+Motion findings take a priority by impact. Animation on a keyboard action or on anything used 100 or more times a day is P1. A duration over 300ms on frequently used UI is also P1. An `ease-in` curve, a `scale(0)` entrance, or a wrong transform origin on occasional UI is P2. A review of motion alone keeps the strict format and verdict of `review-animations`.
+
 ## Readiness beyond this review
 
 Before calling the interface ready, use the project's functional accessibility checks or drive it directly to verify the following items. Record anything not checked.
@@ -52,11 +54,13 @@ Before calling the interface ready, use the project's functional accessibility c
 
 Passing the visual checks does not establish these behaviors or WCAG conformance.
 
+When Emil Kowalski's skills are installed, run these checks with them. Use `break-ui` for missing, long, and extreme data. Use `interrupt-ui` for anything that opens and closes. Use `fix-layout-shift` for content that moves while it loads or after a click. Use `mobile-native` on phones. Use `review-animations` for motion.
+
 ## Output
 
-Report the target and evidence, then findings in priority order. Each finding names the topic, observation, user consequence, and concrete fix. Separate optional suggestions and checks that lack evidence.
+Report the target and evidence. Then give the findings as one table in priority order, with the columns P, Topic, Before, After, and Why. Before is the observation. After is the smallest fix that fits the product. Why is the user consequence. Motion findings go in the same table. Separate optional suggestions and checks that lack evidence.
 
-Finish with the principles from the skills you read that changed a material recommendation. Use `skill / Principle name` and state the choice it changed. Omit principles that did not affect the review.
+Finish with the principles from the skills you read that changed a material recommendation. Use `skill / Principle name` and state the choice it changed. Omit principles that did not affect the review. Leave the list out when another loaded skill limits what the reply may contain.
 
 ## Example
 
@@ -72,7 +76,10 @@ The project uses 13px metadata, 10px compact spacing, and 8px panel radii. An in
 
 A review based on the supplied code and container dimensions can say the following.
 
-- P1, color. The status uses `#aaa` against white, which calculates to 2.32:1. At 13px it needs at least 4.5:1. Use the project's darker supporting-text token. The current status text is hard to read.
+| P | Topic | Before | After | Why |
+| --- | --- | --- | --- | --- |
+| P1 | color | Status text is `#aaa` on white, which calculates to 2.32:1 at 13px | The project's darker supporting-text token | The status is hard to read. Text at 13px needs at least 4.5:1 |
+
 - Clear. The word "overdue" communicates the status without color. The 100% width fits the known parent. The metadata size, compact spacing, and radius follow project tokens.
 - Not checked. Keyboard behavior, focus, accessible announcements, rendered overflow, and other runtime states need direct verification.
 - Principles applied. `color / Measure text contrast` led to a darker status ink. `ui-review / Respect product conventions` kept the established sizes and radius. `ui-review / Evidence before conclusions` prevented an unsupported width or color-only finding.

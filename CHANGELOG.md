@@ -5,6 +5,33 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- A Flow section in `design-mode` that orders this suite with Emil Kowalski's skills when they are installed.
+- Motion tokens and a Motion column in `design-mode`. The structure phase now sets the motion budget.
+- Guidance for changing elevation without repainting, frosted glass, and dark themes in `depth`.
+- A safeguard for each destructive action in `hierarchy`, chosen by reversibility and frequency.
+- Priorities for motion findings and routing to runtime check skills in `ui-review`.
+- Fluid type starting points by page, from the type-scale themes, and a warning against text sized only in viewport units.
+- Browser checks that the fluid scale grows with the root font size.
+- Guidance in `typography` for choosing rem, px, em, `cqi`, or vw by what should drive a size.
+
+### Changed
+
+- `ui-review` reports findings in one table with P, Topic, Before, After, and Why.
+- Type and spacing scales are written in rem. Inputs are at least 16px on touch screens.
+- Small text keeps the typeface's tracking. Frosted glass is a third tracking exception.
+- The closing principles list is left out when another loaded skill limits the reply.
+- The fluid reference uses `cqi`, the logical container unit, in place of `cqw`.
+- `finishing-touches` covers polish at rest. Interaction states go to `emil-design-eng`.
+
+### Fixed
+
+- The edge-light rule in `depth` now agrees with its translucent `--edge-light` token.
+- The fluid type floor, ceiling, and starting size are in rem, so the user's default font size scales them.
+
 ## [1.2.0] - 2026-11-02
 
 ### Added

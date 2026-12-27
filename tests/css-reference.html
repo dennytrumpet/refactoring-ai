@@ -25,10 +25,16 @@ window.addEventListener('load', () => {
   const wide = parseFloat(getComputedStyle(document.querySelector('#wide h1')).fontSize);
   const local = parseFloat(getComputedStyle(document.querySelector('#local h1')).fontSize);
   const derived = getComputedStyle(document.querySelector('#derived')).backgroundColor;
+  document.documentElement.style.fontSize = '20px';
+  const largeSmall = parseFloat(getComputedStyle(document.querySelector('#small h1')).fontSize);
+  const largeWide = parseFloat(getComputedStyle(document.querySelector('#wide h1')).fontSize);
+  document.documentElement.style.fontSize = '';
   const checks = [
     { name: 'Small container uses the 16px floor and minor-third scale', actual: small, pass: Math.abs(small - 39.81312) < 0.01 },
     { name: 'Wide container scales from its own width', actual: wide, pass: Math.abs(wide - 43.01239) < 0.01 },
     { name: 'Local ratio recalculates dependent steps', actual: local, pass: Math.abs(local - 121.5) < 0.01 },
+    { name: 'A 20px root font size raises the floor', actual: largeSmall, pass: Math.abs(largeSmall - 49.7664) < 0.01 },
+    { name: 'A 20px root font size raises the fluid size', actual: largeWide, pass: Math.abs(largeWide - 52.96567) < 0.01 },
     { name: 'Derived primary retains its selected lightness and hue', actual: derived, pass: /^oklch\(0\.439\s/.test(derived) && /277\.023\)/.test(derived) }
   ];
   document.querySelector('#result').textContent = JSON.stringify({ pass: checks.every(check => check.pass), checks }, null, 2);
