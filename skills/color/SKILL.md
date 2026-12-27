@@ -176,13 +176,12 @@ Before: a one-off red, gray text on that red, and a generated lighter red.
 .alert button { background: #fca5a5; } /* mixed lighter at the call site */
 ```
 
-After: both colors are ramp steps, the message is dark-on-tint, and the words carry the meaning too.
+After: both colors are ramp steps, the message is dark-on-tint, and the words carry the meaning too. There is no decorative side border.
 
 ```css
 .alert {
   background: var(--color-red-50);
   color: var(--color-red-800);
-  border-left: 4px solid var(--color-red-600);
 }
 ```
 

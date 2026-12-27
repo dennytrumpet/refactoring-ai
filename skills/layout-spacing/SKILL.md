@@ -18,6 +18,10 @@ Follow the user's requirements and the project's existing design system first. U
 - **Let content set the width.** You do not have to fill the window. If a form only needs about 600px, give it 600px. Full-bleed navigation does not force full-bleed content. When a narrow block looks lonely on a wide page, add a second column of supporting content instead of stretching the form. If a large canvas makes you over-spread a small UI, design at about 400px first, then relax only the parts that were compromises.
 - **Match sizing to the region.** A column grid is a tool, not a rule. Percentage columns are right when regions should grow together. They are wrong when a region has a natural size. A sidebar at 25% becomes too wide on a large monitor and too narrow on a small one. Give the sidebar a content-appropriate width, and let the main region flex. Collapse or reposition it when the viewport cannot fit both. Give cards and dialogs a max-width and let them shrink only once the viewport is smaller than that max. Do not jump them between column counts in a way that makes the medium layout wider than the large one.
 - **Scale elements independently.** Do not lock every measurement to one ratio. A headline that is 2.5 times the body size on a desktop is often too big once the body drops to 14px. Large elements should shrink faster than small ones. Inside a component, padding should not be a fixed em of the font size. Small controls want tighter padding. Large controls want more generous padding, chosen from the scale on their own.
+- **Place controls by what they change.** Put each control next to the thing it changes. A sort control sits on its column, a filter sits above its list, and a field's action sits on the field. A toolbar at the top of the page that changes one card far below makes the user hunt for the effect.
+- **Fit the task on the first screen.** Each view has one dominant element, and the main content sits above the fold on a 14-inch laptop, about 1440 by 900 CSS px. Use the project's shared page container if it has one. Inside it, let tables and rows use the available width before you wrap or truncate them. Then check a narrow width.
+- **Align and size siblings exactly.** Pick one alignment per section. Align items to the pixel, and give sibling controls in a row the same height. Put padding on the parent, not on each child, so the edges line up without per-item fixes.
+- **Hold the layout still.** Reserve space for loading, hover, and selected states so nothing moves when they change. Do not change font weight on selection, because the text gets wider. Use one skeleton that matches the final layout. Do not chain skeletons, and do not flash an empty state before data arrives.
 - **Space explains grouping.** Space explains grouping when there is no box. The gap around a group must be clearly larger than the gap inside it. Equal space between a label and its field, and between that field and the next label, makes the pairs ambiguous. The same trap shows up above headings, between list items that wrap, and between horizontal clusters.
 
 ## Defaults
@@ -49,6 +53,10 @@ Group gap should be about twice the inner gap. If the inner gap is 8, the next g
 - [ ] Cards and dialogs use max-width and shrink only below that cap.
 - [ ] Headings and padding are not a constant em multiple of body size across breakpoints.
 - [ ] Space inside a group is visibly smaller than space around it, in both axes.
+- [ ] Each control sits next to the thing it changes.
+- [ ] The dominant element and the main content are visible at about 1440 by 900 without scrolling. Rows use the available width before truncating.
+- [ ] Each section has one alignment. Sibling controls share a height. Padding lives on the parent.
+- [ ] Loading, hover, and selection do not move content. One skeleton matches the final layout, and no empty state flashes while loading.
 - [ ] A screenshot still shows which label belongs to which control with the borders removed.
 
 ## Output

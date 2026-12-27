@@ -8,3 +8,7 @@ affiliated with, endorsed by, or a copy of Refactoring UI by Adam Wathan and
 Steve Schoger. That book stays with its authors and publisher. Do not add the
 book, its figures, or passages from it to this repo. Principles here are
 restated in new words, with new examples.
+
+Several restraint principles adapt the deslop-ui skill by Grant Evans
+(https://github.com/gwevans/skills), used under the MIT License,
+Copyright (c) 2026 Grant Evans.

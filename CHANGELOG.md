@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- `ui-copy` skill for literal headings, one label per input, action-named buttons, real numbers, and formatting without eyebrows, all caps, or separator characters.
+- Restraint principles in `design-mode`: earn every element, leave out generated-looking decoration, and compare structurally different options before a large redesign.
+- Badge and color-meaning principles in `hierarchy`, control placement and layout-stability principles in `layout-spacing`, a single modal layer in `depth`, icon and logo guidance in `images`, and a monospace rule in `typography`.
+
+### Changed
+
+- Accents in `finishing-touches` mark state instead of decorating. Cards, alerts, and callouts no longer get a colored side border, and product UI drops gradients and glows.
+- Empty states appear only when the user can fill them or the feature is worth promoting, and they say what the user gets.
+- Examples no longer join facts with separator characters or use a decorative side border.
+
 ## [1.2.0] - 2026-11-02
 
 ### Added

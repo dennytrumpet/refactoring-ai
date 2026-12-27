@@ -16,6 +16,7 @@ Follow the user's requirements and the project's existing design system first. U
 - **Keep lighting consistent.** Light comes from above. A raised edge that faces the light is lighter. An edge that faces away is darker, and the surface below the object loses a little light. People look slightly down at a screen, so a raised control shows a hint of its top lip and hides the bottom lip. An inset well shows the opposite: a lighter bottom lip, and a small shadow just inside the top where the rim blocks the light. Pick the lighter edge color by hand. A translucent white overlay dulls the hue underneath.
 - **Use restrained depth cues.** Keep it short of photoreal. A couple of pixels of shadow and a subtle edge are enough. Real outlet and window-frame shadows are sharp and close, not a huge blur on a button.
 - **Tie elevation to layering.** Shadow distance is elevation, not decoration. A tight, small shadow sits just off the page. A broader, softer shadow feels closer to the viewer and pulls focus. Use the small step for buttons, a middle step for menus and popovers, and the largest for modal dialogs. Define about five shadows and reuse them. On press or drag, move the element up or down that scale: a dragged row jumps forward, a pressed button drops to a smaller shadow or none.
+- **Keep one modal layer.** Never open a modal from inside a modal. The second layer hides the first one's context and makes escape ambiguous. Replace the step in place, move the task to a page or a drawer, or confirm inline.
 - **Separate contact and cast shadows.** A convincing shadow is often two shadows. The larger, softer, more offset one is the cast shadow from a direct light. The tighter, darker one is the contact shadow where ambient light cannot reach. As elevation increases, the contact shadow fades. At the highest step it can disappear.
 - **Express depth without blur.** Flat UIs can still have depth. Lighter than the background reads as raised. Darker reads as inset. A solid shadow with offset and zero blur lifts a card without a soft glow.
 - **Use overlap to show layers.** Overlap makes layers obvious. Let a card cross a section boundary, or let a control hang past its parent. When images overlap, give each a gap in the page color, like a thick border or padding that matches the background, so the photos do not collide.
@@ -71,6 +72,7 @@ Pressed buttons use no shadow, or drop from 2 to 1.
 - [ ] Interaction moves elevation: drag forward, press down.
 - [ ] If the design is flat, depth still comes from a lighter or darker fill, or a hard offset shadow.
 - [ ] Overlapping images have a page-colored gap between them.
+- [ ] No modal opens another modal.
 
 ## Output
 
